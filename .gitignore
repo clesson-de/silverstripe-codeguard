@@ -6,3 +6,7 @@
 .DS_Store
 .idea/
 .php-cs-fixer.cache
+
+# Operating-system metadata
+Thumbs.db
+desktop.ini
