@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 namespace Clesson\SilverStripeCodeGuard\Support;
 
+/**
+ * Extracts file, line and rule from a Gitleaks JSON report and leaves out the secrets themselves.
+ *
+ * @package Clesson\SilverStripeCodeGuard
+ * @subpackage Support
+ */
 final class GitleaksReportParser
 {
     /**

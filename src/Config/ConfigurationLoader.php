@@ -7,8 +7,20 @@ namespace Clesson\SilverStripeCodeGuard\Config;
 use Symfony\Component\Yaml\Exception\ParseException;
 use Symfony\Component\Yaml\Yaml;
 
+/**
+ * Reads and validates the .codeguard.yml of a project.
+ *
+ * @package Clesson\SilverStripeCodeGuard
+ * @subpackage Config
+ */
 final class ConfigurationLoader
 {
+    /**
+     * Returns the validated configuration, or an empty array when the project has none.
+     *
+     * @return array<string, mixed>
+     * @throws \RuntimeException If the file is invalid YAML or contains unsupported values
+     */
     public function load(string $projectPath): array
     {
         $path = $projectPath . '/.codeguard.yml';
@@ -116,6 +128,11 @@ final class ConfigurationLoader
         return $configuration;
     }
 
+    /**
+     * Ensures that a setting is a list of strings.
+     *
+     * @throws \RuntimeException If the value is anything else
+     */
     private function assertStringList(mixed $value, string $key): void
     {
         if (!is_array($value) || !array_is_list($value)) {

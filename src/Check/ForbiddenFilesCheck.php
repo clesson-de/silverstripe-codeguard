@@ -6,8 +6,17 @@ namespace Clesson\SilverStripeCodeGuard\Check;
 
 use Clesson\SilverStripeCodeGuard\Support\ProjectFiles;
 
+/**
+ * Finds files that must not be published, such as database dumps, logs and local settings.
+ *
+ * @package Clesson\SilverStripeCodeGuard
+ * @subpackage Check
+ */
 final class ForbiddenFilesCheck implements QualityCheckInterface
 {
+    /**
+     * Patterns used when checks.forbidden_files.patterns is not configured.
+     */
     private const DEFAULT_PATTERNS = [
         '*.sql',
         '*.sql.gz',
@@ -42,20 +51,34 @@ final class ForbiddenFilesCheck implements QualityCheckInterface
         '*.debug',
     ];
 
+    /**
+     * @param ProjectFiles $files Lists the tracked and non-ignored project files
+     */
     public function __construct(private readonly ProjectFiles $files)
     {
     }
 
+    /**
+     * Returns the check name that appears in every result of this check.
+     */
     public function getName(): string
     {
         return 'Forbidden files';
     }
 
+    /**
+     * Returns the group that selects this check with the --group option.
+     */
     public function getGroup(): CheckGroup
     {
         return CheckGroup::FILES;
     }
 
+    /**
+     * Reports every project file that matches a forbidden pattern and no exclusion.
+     *
+     * @return list<CheckResult>
+     */
     public function run(CheckContext $context): array
     {
         if (!$context->isEnabled('forbidden_files')) {

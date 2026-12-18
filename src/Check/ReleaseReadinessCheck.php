@@ -6,22 +6,42 @@ namespace Clesson\SilverStripeCodeGuard\Check;
 
 use Clesson\SilverStripeCodeGuard\Support\ProjectFiles;
 
+/**
+ * Checks that the minimum metadata and files for a release are present.
+ *
+ * @package Clesson\SilverStripeCodeGuard
+ * @subpackage Check
+ */
 final class ReleaseReadinessCheck implements QualityCheckInterface
 {
+    /**
+     * @param ProjectFiles $files Lists the tracked and non-ignored project files
+     */
     public function __construct(private readonly ProjectFiles $files)
     {
     }
 
+    /**
+     * Returns the check name that appears in every result of this check.
+     */
     public function getName(): string
     {
         return 'Release metadata';
     }
 
+    /**
+     * Returns the group that selects this check with the --group option.
+     */
     public function getGroup(): CheckGroup
     {
         return CheckGroup::RELEASE;
     }
 
+    /**
+     * Checks the name, description and license in composer.json as well as the README and license file.
+     *
+     * @return list<CheckResult>
+     */
     public function run(CheckContext $context): array
     {
         $configuration = $context->checkConfiguration('release');

@@ -8,6 +8,12 @@ use Clesson\SilverStripeCodeGuard\Check\CheckResult;
 use Clesson\SilverStripeCodeGuard\Check\CheckStatus;
 use Clesson\SilverStripeCodeGuard\Check\Severity;
 
+/**
+ * Combines the results of a run with the project details and evaluates the quality gate.
+ *
+ * @package Clesson\SilverStripeCodeGuard
+ * @subpackage Report
+ */
 final readonly class QualityReport
 {
     /** @param list<CheckResult> $results */
@@ -20,6 +26,11 @@ final readonly class QualityReport
     ) {
     }
 
+    /**
+     * Counts the results per status.
+     *
+     * @return array<string, int>
+     */
     public function summary(): array
     {
         $summary = array_fill_keys(['pass', 'warning', 'fail', 'error', 'skipped'], 0);
@@ -30,6 +41,13 @@ final readonly class QualityReport
         return $summary;
     }
 
+    /**
+     * Tells whether no warning, failure or error has one of the given severities.
+     *
+     * Only the listed severities count; higher ones are not included automatically.
+     *
+     * @param list<string> $failOn Severity names that fail the gate
+     */
     public function gatePassed(array $failOn): bool
     {
         $thresholds = array_map(
@@ -48,6 +66,9 @@ final readonly class QualityReport
         return true;
     }
 
+    /**
+     * Maps a severity to a number so that severities can be compared.
+     */
     private static function severityRank(Severity $severity): int
     {
         return match ($severity) {

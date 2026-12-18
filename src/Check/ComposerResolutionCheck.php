@@ -7,22 +7,42 @@ namespace Clesson\SilverStripeCodeGuard\Check;
 use Clesson\SilverStripeCodeGuard\Support\ExecutableLocator;
 use Symfony\Component\Process\Process;
 
+/**
+ * Tests whether the declared dependencies can be installed; opt-in because it needs network access.
+ *
+ * @package Clesson\SilverStripeCodeGuard
+ * @subpackage Check
+ */
 final class ComposerResolutionCheck implements QualityCheckInterface
 {
+    /**
+     * @param ExecutableLocator $executables Finds the project-local or global tool binary
+     */
     public function __construct(private readonly ExecutableLocator $executables)
     {
     }
 
+    /**
+     * Returns the check name that appears in every result of this check.
+     */
     public function getName(): string
     {
         return 'Composer dependency resolution';
     }
 
+    /**
+     * Returns the group that selects this check with the --group option.
+     */
     public function getGroup(): CheckGroup
     {
         return CheckGroup::COMPOSER;
     }
 
+    /**
+     * Runs composer install as a dry run without scripts and plugins, so the project is not changed.
+     *
+     * @return list<CheckResult>
+     */
     public function run(CheckContext $context): array
     {
         $configuration = $context->checkConfiguration('composer');

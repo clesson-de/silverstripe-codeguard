@@ -8,13 +8,25 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
+/**
+ * Creates a starter configuration for a project.
+ *
+ * @package Clesson\SilverStripeCodeGuard
+ * @subpackage Command
+ */
 final class InitCommand extends Command
 {
+    /**
+     * Defines the command name and description.
+     */
     protected function configure(): void
     {
         $this->setName('init')->setDescription('Create a starter .codeguard.yml without overwriting existing configuration.');
     }
 
+    /**
+     * Writes .codeguard.yml to the current directory; an existing file is never overwritten.
+     */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $path = getcwd() . '/.codeguard.yml';

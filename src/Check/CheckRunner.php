@@ -4,8 +4,17 @@ declare(strict_types=1);
 
 namespace Clesson\SilverStripeCodeGuard\Check;
 
+/**
+ * Runs the registered checks and collects their results.
+ *
+ * @package Clesson\SilverStripeCodeGuard
+ * @subpackage Check
+ */
 final class CheckRunner
 {
+    /**
+     * @param CheckRegistry $registry Checks to run
+     */
     public function __construct(private readonly CheckRegistry $registry)
     {
     }

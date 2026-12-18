@@ -7,22 +7,42 @@ namespace Clesson\SilverStripeCodeGuard\Check;
 use Clesson\SilverStripeCodeGuard\Support\ExecutableLocator;
 use Symfony\Component\Process\Process;
 
+/**
+ * Looks for known security advisories in the locked dependencies.
+ *
+ * @package Clesson\SilverStripeCodeGuard
+ * @subpackage Check
+ */
 final class ComposerAuditCheck implements QualityCheckInterface
 {
+    /**
+     * @param ExecutableLocator $executables Finds the project-local or global tool binary
+     */
     public function __construct(private readonly ExecutableLocator $executables)
     {
     }
 
+    /**
+     * Returns the check name that appears in every result of this check.
+     */
     public function getName(): string
     {
         return 'Composer dependency audit';
     }
 
+    /**
+     * Returns the group that selects this check with the --group option.
+     */
     public function getGroup(): CheckGroup
     {
         return CheckGroup::COMPOSER;
     }
 
+    /**
+     * Runs composer audit and distinguishes reported findings from an audit that could not be completed.
+     *
+     * @return list<CheckResult>
+     */
     public function run(CheckContext $context): array
     {
         if (!$context->isEnabled('composer')) {

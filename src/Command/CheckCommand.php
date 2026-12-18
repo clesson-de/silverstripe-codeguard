@@ -21,8 +21,23 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
+/**
+ * Runs the quality checks; registered as "check" and, in gate mode, as "gate".
+ *
+ * @package Clesson\SilverStripeCodeGuard
+ * @subpackage Command
+ */
 final class CheckCommand extends Command
 {
+    /**
+     * @param CheckRunner $runner Runs the registered checks
+     * @param ConfigurationLoader $configurationLoader Reads .codeguard.yml
+     * @param ProjectDetector $projectDetector Determines the project type
+     * @param ConsoleReporter $consoleReporter Renders the console format
+     * @param JsonReporter $jsonReporter Renders the JSON format
+     * @param GitIndexSnapshot $indexSnapshot Creates the snapshot for --staged
+     * @param bool $gateMode Whether gate.fail_on decides the exit code
+     */
     public function __construct(
         private readonly CheckRunner $runner,
         private readonly ConfigurationLoader $configurationLoader,
@@ -35,6 +50,9 @@ final class CheckCommand extends Command
         parent::__construct($gateMode ? 'gate' : 'check');
     }
 
+    /**
+     * Defines the description and the options for project, scope and output format.
+     */
     protected function configure(): void
     {
         $this->setDescription($this->gateMode ? 'Run the configured release quality gate.' : 'Run project quality and security checks.')
@@ -46,6 +64,11 @@ final class CheckCommand extends Command
             ->addOption('history', null, InputOption::VALUE_NONE, 'Also request a separate Gitleaks scan of Git history.');
     }
 
+    /**
+     * Validates the options, runs the checks and prints the report.
+     *
+     * @return int Failure if the gate did not pass or, outside gate mode, if any check failed
+     */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $requestedPath = (string) $input->getOption('path');

@@ -9,22 +9,42 @@ use Clesson\SilverStripeCodeGuard\Support\ProjectFiles;
 use Symfony\Component\Yaml\Exception\ParseException;
 use Symfony\Component\Yaml\Yaml;
 
+/**
+ * Checks the Silverstripe constraints, the autoloading and the YAML syntax of the project.
+ *
+ * @package Clesson\SilverStripeCodeGuard
+ * @subpackage Check
+ */
 final class SilverStripeCheck implements QualityCheckInterface
 {
+    /**
+     * @param ProjectFiles $files Lists the tracked and non-ignored project files
+     */
     public function __construct(private readonly ProjectFiles $files)
     {
     }
 
+    /**
+     * Returns the check name that appears in every result of this check.
+     */
     public function getName(): string
     {
         return 'SilverStripe compatibility';
     }
 
+    /**
+     * Returns the group that selects this check with the --group option.
+     */
     public function getGroup(): CheckGroup
     {
         return CheckGroup::SILVERSTRIPE;
     }
 
+    /**
+     * Compares the Composer constraints with the configured supported versions and parses all YAML files.
+     *
+     * @return list<CheckResult>
+     */
     public function run(CheckContext $context): array
     {
         if (!$context->isEnabled('silverstripe')) {
@@ -175,6 +195,11 @@ final class SilverStripeCheck implements QualityCheckInterface
         return $results;
     }
 
+    /**
+     * Parses every document of a YAML file and reports errors with the line number of the whole file.
+     *
+     * @throws ParseException If the file cannot be read or contains invalid YAML
+     */
     private function validateYamlFile(string $path): void
     {
         if (!is_file($path) || !is_readable($path)) {
@@ -212,6 +237,9 @@ final class SilverStripeCheck implements QualityCheckInterface
         }
     }
 
+    /**
+     * Pads a version to three parts, e.g. 8.3 to 8.3.0, so that it can be compared with a constraint.
+     */
     private function normalizeVersion(string $version): string
     {
         return implode('.', array_pad(explode('.', $version), 3, '0'));

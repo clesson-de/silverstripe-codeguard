@@ -7,22 +7,42 @@ namespace Clesson\SilverStripeCodeGuard\Check;
 use Clesson\SilverStripeCodeGuard\Support\ExecutableLocator;
 use Symfony\Component\Process\Process;
 
+/**
+ * Validates the package metadata in composer.json.
+ *
+ * @package Clesson\SilverStripeCodeGuard
+ * @subpackage Check
+ */
 final class ComposerValidationCheck implements QualityCheckInterface
 {
+    /**
+     * @param ExecutableLocator $executables Finds the project-local or global tool binary
+     */
     public function __construct(private readonly ExecutableLocator $executables)
     {
     }
 
+    /**
+     * Returns the check name that appears in every result of this check.
+     */
     public function getName(): string
     {
         return 'Composer validation';
     }
 
+    /**
+     * Returns the group that selects this check with the --group option.
+     */
     public function getGroup(): CheckGroup
     {
         return CheckGroup::COMPOSER;
     }
 
+    /**
+     * Checks the required metadata, dependency declarations and PSR-4 directories, then runs composer validate.
+     *
+     * @return list<CheckResult>
+     */
     public function run(CheckContext $context): array
     {
         if (!$context->isEnabled('composer')) {

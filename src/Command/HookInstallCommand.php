@@ -9,13 +9,25 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Process\Process;
 
+/**
+ * Installs a Git pre-commit hook that checks the staged content.
+ *
+ * @package Clesson\SilverStripeCodeGuard
+ * @subpackage Command
+ */
 final class HookInstallCommand extends Command
 {
+    /**
+     * Defines the command name and description.
+     */
     protected function configure(): void
     {
         $this->setName('hook:install')->setDescription('Install an opt-in pre-commit hook that checks staged content.');
     }
 
+    /**
+     * Writes the hook into the repository of the current directory; an existing hook is never overwritten.
+     */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $git = new Process(['git', 'rev-parse', '--show-toplevel']);

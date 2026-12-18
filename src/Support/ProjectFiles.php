@@ -7,6 +7,12 @@ namespace Clesson\SilverStripeCodeGuard\Support;
 use Symfony\Component\Process\Process;
 use Symfony\Component\Process\Exception\ProcessStartFailedException;
 
+/**
+ * Lists the files of a project and matches them against glob patterns.
+ *
+ * @package Clesson\SilverStripeCodeGuard
+ * @subpackage Support
+ */
 final class ProjectFiles
 {
     /** @return list<string> Paths relative to the project root */
@@ -53,6 +59,9 @@ final class ProjectFiles
         return $paths;
     }
 
+    /**
+     * Tells whether a path matches a pattern; patterns without a slash are compared with the file name only.
+     */
     public function matches(string $path, string $pattern): bool
     {
         $pattern = ltrim($pattern, '/');
@@ -66,6 +75,9 @@ final class ProjectFiles
         return fnmatch($pattern, basename($path));
     }
 
+    /**
+     * Converts a glob pattern with ** into a regular expression, because fnmatch() does not support it.
+     */
     private function globRegex(string $pattern): string
     {
         $regex = '';
@@ -92,6 +104,9 @@ final class ProjectFiles
         return '~^' . $regex . '$~';
     }
 
+    /**
+     * Evaluates the .gitignore in the project root for projects that Git cannot list.
+     */
     private function isIgnoredByGitignore(string $path, string $projectPath): bool
     {
         $ignoreFile = $projectPath . '/.gitignore';

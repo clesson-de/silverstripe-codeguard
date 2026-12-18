@@ -4,8 +4,20 @@ declare(strict_types=1);
 
 namespace Clesson\SilverStripeCodeGuard\Report;
 
+/**
+ * Renders a quality report as JSON for CI systems and other tools.
+ *
+ * @package Clesson\SilverStripeCodeGuard
+ * @subpackage Report
+ */
 final class JsonReporter
 {
+    /**
+     * Returns the complete report; quality_gate.passed is null outside gate mode.
+     *
+     * @param list<string> $failOn Severity names that fail the gate
+     * @throws \JsonException If the report cannot be encoded
+     */
     public function render(QualityReport $report, bool $gateMode, array $failOn): string
     {
         $results = array_map(

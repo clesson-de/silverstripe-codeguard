@@ -7,8 +7,19 @@ namespace Clesson\SilverStripeCodeGuard\Check;
 use Clesson\SilverStripeCodeGuard\Support\ExecutableLocator;
 use Symfony\Component\Process\Process;
 
+/**
+ * Runs an external code quality tool such as PHPStan, PHPCS or PHPUnit when the project enables it.
+ *
+ * @package Clesson\SilverStripeCodeGuard
+ * @subpackage Check
+ */
 final class CodeQualityToolCheck implements QualityCheckInterface
 {
+    /**
+     * @param string $tool Key of the tool below checks.code_quality
+     * @param string $executableName Name of the binary
+     * @param ExecutableLocator $executables Finds the project-local or global tool binary
+     */
     public function __construct(
         private readonly string $tool,
         private readonly string $executableName,
@@ -16,16 +27,27 @@ final class CodeQualityToolCheck implements QualityCheckInterface
     ) {
     }
 
+    /**
+     * Returns the check name that appears in every result of this check.
+     */
     public function getName(): string
     {
         return strtoupper($this->tool) . ' analysis';
     }
 
+    /**
+     * Returns the group that selects this check with the --group option.
+     */
     public function getGroup(): CheckGroup
     {
         return CheckGroup::CODE_QUALITY;
     }
 
+    /**
+     * Runs the tool with the configured arguments and reports a non-zero exit code as a failure.
+     *
+     * @return list<CheckResult>
+     */
     public function run(CheckContext $context): array
     {
         $configuration = $context->checkConfiguration('code_quality')[$this->tool] ?? [];

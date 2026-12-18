@@ -7,14 +7,29 @@ namespace Clesson\SilverStripeCodeGuard\Support;
 use Symfony\Component\Process\Exception\ProcessStartFailedException;
 use Symfony\Component\Process\Process;
 
+/**
+ * Copies the tracked and non-ignored files of a project to a temporary directory for secret scanning.
+ *
+ * @package Clesson\SilverStripeCodeGuard
+ * @subpackage Support
+ */
 final class WorkingTreeSnapshot
 {
+    /**
+     * @param ProjectFiles $files Lists the files of projects without Git
+     * @param GitIndexSnapshot $cleanup Removes the temporary directory
+     */
     public function __construct(
         private readonly ProjectFiles $files,
         private readonly GitIndexSnapshot $cleanup,
     ) {
     }
 
+    /**
+     * Creates the snapshot and returns its path; the caller must remove it afterwards.
+     *
+     * @throws \RuntimeException If a file cannot be listed, read or copied
+     */
     public function create(string $projectPath): string
     {
         $paths = $this->listFiles($projectPath);
@@ -49,6 +64,9 @@ final class WorkingTreeSnapshot
         return $snapshot;
     }
 
+    /**
+     * Deletes a snapshot created by this class.
+     */
     public function remove(string $snapshot): void
     {
         $this->cleanup->remove($snapshot);
@@ -84,6 +102,9 @@ final class WorkingTreeSnapshot
         return array_values(array_unique(array_filter(explode("\0", $process->getOutput()), static fn (string $path): bool => $path !== '')));
     }
 
+    /**
+     * Tells whether the project or one of its parent directories contains a .git entry.
+     */
     private function hasGitDirectory(string $projectPath): bool
     {
         $directory = $projectPath;

@@ -31,8 +31,17 @@ use Clesson\SilverStripeCodeGuard\Support\GitIndexSnapshot;
 use Clesson\SilverStripeCodeGuard\Support\ProjectFiles;
 use Symfony\Component\Console\Application;
 
+/**
+ * Assembles the console application with all checks, reporters and commands.
+ *
+ * @package Clesson\SilverStripeCodeGuard
+ * @subpackage Factories
+ */
 final class ApplicationFactory
 {
+    /**
+     * Wires the dependencies by hand and registers the init, check, gate and hook:install commands.
+     */
     public static function create(): Application
     {
         $files = new ProjectFiles();

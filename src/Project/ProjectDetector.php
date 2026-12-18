@@ -4,8 +4,17 @@ declare(strict_types=1);
 
 namespace Clesson\SilverStripeCodeGuard\Project;
 
+/**
+ * Derives the project type and Silverstripe version from composer.json.
+ *
+ * @package Clesson\SilverStripeCodeGuard
+ * @subpackage Project
+ */
 final class ProjectDetector
 {
+    /**
+     * Reads the project metadata; a valid configured type takes precedence over the detected one.
+     */
     public function detect(string $projectPath, ?string $configuredType = null): ProjectInfo
     {
         $composerPath = $projectPath . '/composer.json';

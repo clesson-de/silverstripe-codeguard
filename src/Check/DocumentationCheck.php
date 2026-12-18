@@ -6,22 +6,42 @@ namespace Clesson\SilverStripeCodeGuard\Check;
 
 use Clesson\SilverStripeCodeGuard\Support\ProjectFiles;
 
+/**
+ * Checks the README, license file and changelog of the project.
+ *
+ * @package Clesson\SilverStripeCodeGuard
+ * @subpackage Check
+ */
 final class DocumentationCheck implements QualityCheckInterface
 {
+    /**
+     * @param ProjectFiles $files Lists the tracked and non-ignored project files
+     */
     public function __construct(private readonly ProjectFiles $files)
     {
     }
 
+    /**
+     * Returns the check name that appears in every result of this check.
+     */
     public function getName(): string
     {
         return 'Documentation and license';
     }
 
+    /**
+     * Returns the group that selects this check with the --group option.
+     */
     public function getGroup(): CheckGroup
     {
         return CheckGroup::DOCUMENTATION;
     }
 
+    /**
+     * Checks that the files exist, that the README covers the expected topics and that the license matches composer.json.
+     *
+     * @return list<CheckResult>
+     */
     public function run(CheckContext $context): array
     {
         if (!$context->isEnabled('documentation')) {

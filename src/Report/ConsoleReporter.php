@@ -9,8 +9,19 @@ use Clesson\SilverStripeCodeGuard\Check\CheckStatus;
 use Symfony\Component\Console\Formatter\OutputFormatter;
 use Symfony\Component\Console\Output\OutputInterface;
 
+/**
+ * Renders a quality report as readable console output.
+ *
+ * @package Clesson\SilverStripeCodeGuard
+ * @subpackage Report
+ */
 final class ConsoleReporter
 {
+    /**
+     * Writes the project details, all results and the summary; the gate verdict only in gate mode.
+     *
+     * @param list<string> $failOn Severity names that fail the gate
+     */
     public function render(QualityReport $report, OutputInterface $output, bool $gateMode = false, array $failOn = []): void
     {
         $output->writeln('<info>SilverStripe CodeGuard</info>');
@@ -42,6 +53,9 @@ final class ConsoleReporter
         $output->writeln('<comment>Passing checks do not prove that a project is secure or free of personal data.</comment>');
     }
 
+    /**
+     * Formats one result with its status label, location and suggestion.
+     */
     private function formatResult(CheckResult $result): string
     {
         $label = match ($result->status) {
@@ -59,6 +73,9 @@ final class ConsoleReporter
         return $line;
     }
 
+    /**
+     * Removes control characters and escapes console markup, because results can contain project content.
+     */
     private function safeText(string $text): string
     {
         $text = preg_replace('/[\x00-\x1F\x7F]+/', ' ', $text) ?? '';

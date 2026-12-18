@@ -6,22 +6,42 @@ namespace Clesson\SilverStripeCodeGuard\Check;
 
 use Clesson\SilverStripeCodeGuard\Support\ProjectFiles;
 
+/**
+ * Searches text files for possible personal data such as email addresses and phone numbers.
+ *
+ * @package Clesson\SilverStripeCodeGuard
+ * @subpackage Check
+ */
 final class PersonalDataCheck implements QualityCheckInterface
 {
+    /**
+     * @param ProjectFiles $files Lists the tracked and non-ignored project files
+     */
     public function __construct(private readonly ProjectFiles $files)
     {
     }
 
+    /**
+     * Returns the check name that appears in every result of this check.
+     */
     public function getName(): string
     {
         return 'Potential personal data';
     }
 
+    /**
+     * Returns the group that selects this check with the --group option.
+     */
     public function getGroup(): CheckGroup
     {
         return CheckGroup::SECURITY;
     }
 
+    /**
+     * Scans the project line by line; allowed values and the author addresses in composer.json are not reported.
+     *
+     * @return list<CheckResult>
+     */
     public function run(CheckContext $context): array
     {
         if (!$context->isEnabled('personal_data')) {

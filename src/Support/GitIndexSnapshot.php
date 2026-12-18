@@ -6,8 +6,19 @@ namespace Clesson\SilverStripeCodeGuard\Support;
 
 use Symfony\Component\Process\Process;
 
+/**
+ * Exports the staged content of a repository to a temporary directory.
+ *
+ * @package Clesson\SilverStripeCodeGuard
+ * @subpackage Support
+ */
 final class GitIndexSnapshot
 {
+    /**
+     * Creates the snapshot and returns its path; the caller must remove it afterwards.
+     *
+     * @throws \RuntimeException If the directory or the export cannot be created
+     */
     public function create(string $projectPath): string
     {
         $snapshot = sys_get_temp_dir() . '/codeguard-index-' . bin2hex(random_bytes(8));
@@ -25,6 +36,9 @@ final class GitIndexSnapshot
         return $snapshot;
     }
 
+    /**
+     * Deletes a snapshot directory recursively without following symbolic links.
+     */
     public function remove(string $path): void
     {
         if (!is_dir($path) || is_link($path)) {
