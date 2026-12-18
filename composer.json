@@ -1,20 +1,38 @@
 {
   "name": "clesson-de/silverstripe-codeguard",
-  "description": "A read-only quality and security gate for SilverStripe modules and applications.",
+  "description": "Read-only CLI quality and security gate that checks Silverstripe CMS modules and applications before publication.",
   "type": "library",
-  "license": "MIT",
   "keywords": [
     "silverstripe",
     "security",
-    "quality",
-    "ci"
+    "code-quality",
+    "static-analysis",
+    "ci",
+    "cli"
   ],
+  "homepage": "https://github.com/clesson-de/silverstripe-codeguard",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Kai Feldmaier",
+      "email": "kai.feldmaier@clesson.de",
+      "homepage": "https://clesson.de"
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/clesson-de/silverstripe-codeguard/issues",
+    "source": "https://github.com/clesson-de/silverstripe-codeguard",
+    "docs": "https://github.com/clesson-de/silverstripe-codeguard/tree/main/docs"
+  },
   "require": {
     "php": "^8.2",
     "composer/semver": "^3.4",
     "symfony/console": "^7.2 || ^8.0",
     "symfony/process": "^7.2 || ^8.0",
     "symfony/yaml": "^7.2 || ^8.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^11.5 || ^12.0"
   },
   "autoload": {
     "psr-4": {
@@ -29,9 +47,6 @@
   "bin": [
     "bin/silverstripe-codeguard"
   ],
-  "require-dev": {
-    "phpunit/phpunit": "^11.5 || ^12.0"
-  },
   "scripts": {
     "test": "phpunit",
     "check": "@test"
